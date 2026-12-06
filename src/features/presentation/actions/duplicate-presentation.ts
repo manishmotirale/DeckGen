@@ -10,7 +10,7 @@ const duplicatePresentationSchema = z.object({
 export const duplicatePresentation = createServerFn({
   method: 'POST',
 })
-  .inputValidator((data: unknown) => duplicatePresentationSchema.parse(data))
+  .validator((data: unknown) => duplicatePresentationSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id

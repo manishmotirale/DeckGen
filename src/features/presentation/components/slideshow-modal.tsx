@@ -2,6 +2,7 @@ import { Button } from '#/components/ui/button'
 import {
   ChevronLeft,
   ChevronRight,
+  FileText,
   Maximize,
   Minimize,
   Pause,
@@ -55,6 +56,7 @@ export function SlideshowModal({
   const [isPlaying, setIsPlaying] = useState(autoStart)
   const [intervalMs, setIntervalMs] = useState<number>(5000)
   const [showControls, setShowControls] = useState(true)
+  const [showNotes, setShowNotes] = useState(false)
   const [isFullscreen, setIsFullscreen] = useState(false)
 
   const hideControlsAfterDelay = useCallback(() => {
@@ -228,10 +230,10 @@ export function SlideshowModal({
           isFullscreen
         />
 
-        {activeSlide.notes && showControls && (
+        {activeSlide.notes && showNotes && (
           <div className="absolute bottom-28 left-1/2 z-20 w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2">
-            <div className="rounded-xl border border-white/12 bg-black/75 px-4 py-2.5 shadow-2xl backdrop-blur-xl">
-              <p className="text-center text-xs leading-relaxed text-white/80">
+            <div className="rounded-xl border border-white/15 bg-black/85 px-4 py-2.5 shadow-2xl backdrop-blur-xl">
+              <p className="text-center text-xs leading-relaxed text-white/85">
                 <span className="font-semibold text-white">Speaker notes:</span>{' '}
                 {activeSlide.notes}
               </p>
@@ -374,6 +376,26 @@ export function SlideshowModal({
             >
               <ChevronRight className="size-5" />
             </Button>
+
+            {/* Speaker Notes Toggle */}
+            {activeSlide.notes && (
+              <Button
+                variant="ghost"
+                size="sm"
+                className={`h-9 gap-1.5 rounded-full border px-3 text-[11px] font-semibold ${
+                  showNotes
+                    ? 'border-primary/50 bg-primary/20 text-primary'
+                    : 'border-white/15 bg-black/50 text-white/70 hover:bg-white/15 hover:text-white'
+                }`}
+                onClick={() => {
+                  setShowNotes((v) => !v)
+                  hideControlsAfterDelay()
+                }}
+              >
+                <FileText className="size-3.5" />
+                Notes
+              </Button>
+            )}
 
             {/* Slideshow Speed Picker */}
             <div className="hidden items-center gap-1 rounded-full border border-white/15 bg-black/50 p-1 sm:flex">

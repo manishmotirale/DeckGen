@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0d13"/>
+      <stop offset="55%" stop-color="#11141e"/>
+      <stop offset="100%" stop-color="#161924"/>
+    </linearGradient>
+
+    <radialGradient id="glowPeach" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8a06e" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#e8a06e" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#e8a06e" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowSky" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="peachText" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6be8e"/>
+      <stop offset="55%" stop-color="#e8a06e"/>
+      <stop offset="100%" stop-color="#df7c47"/>
+    </linearGradient>
+
+    <linearGradient id="topLine" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8a06e" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#e8a06e" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#e8a06e" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="photoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a201a"/>
+      <stop offset="50%" stop-color="#5a3822"/>
+      <stop offset="100%" stop-color="#1c2738"/>
+    </linearGradient>
+
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+
+    <clipPath id="frameClip">
+      <rect width="1200" height="340" rx="22"/>
+    </clipPath>
+
+    <style>
+      .float-slow { animation: floatSlow 6s ease-in-out infinite; }
+      .float-alt { animation: floatAlt 7s ease-in-out infinite; }
+      .pulse-dot { animation: pulseDot 2.2s ease-in-out infinite; }
+      .glow-breathe { animation: breathe 5.5s ease-in-out infinite; }
+      .shimmer { animation: shimmerBar 4.5s ease-in-out infinite; }
+      .chat-pop { animation: chatPop 5s ease-in-out infinite; }
+      .font-main { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+      @keyframes floatSlow {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes floatAlt {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(6px); }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes breathe {
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 1; }
+      }
+      @keyframes shimmerBar {
+        0%, 100% { opacity: 0.5; }
+        50% { opacity: 1; }
+      }
+      @keyframes chatPop {
+        0%, 100% { transform: translateY(0px); opacity: 0.92; }
+        50% { transform: translateY(-4px); opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Base Obsidian Surface -->
+    <rect width="1200" height="340" fill="url(#bg)"/>
+    <rect width="1200" height="340" fill="url(#dots)"/>
+
+    <!-- Ambient Glows -->
+    <ellipse cx="300" cy="40" rx="340" ry="180" fill="url(#glowPeach)" class="glow-breathe"/>
+    <ellipse cx="960" cy="260" rx="280" ry="160" fill="url(#glowSky)" class="glow-breathe"/>
+
+    <!-- Top Shimmer Accent Line -->
+    <rect x="0" y="0" width="1200" height="2" fill="url(#topLine)" class="shimmer"/>
+
+    <!-- Left Content Column -->
+    <g transform="translate(64, 56)">
+      <!-- Studio Pill -->
+      <rect x="0" y="0" width="196" height="28" rx="14" fill="#e8a06e" fill-opacity="0.12" stroke="#e8a06e" stroke-opacity="0.35"/>
+      <circle cx="16" cy="14" r="4" fill="#e8a06e" class="pulse-dot"/>
+      <text x="29" y="18.5" fill="#f3b688" font-size="12" font-weight="600" letter-spacing="0.4" class="font-main">AI Presentation Studio</text>
+
+      <!-- Main Brand Title -->
+      <text x="0" y="92" fill="#f8fafc" font-size="56" font-weight="800" letter-spacing="-1.5" class="font-main">
+        Deck<tspan fill="url(#peachText)">Gen</tspan>
+      </text>
+
+      <!-- Tagline -->
+      <text x="0" y="130" fill="#cbd5e1" font-size="18" font-weight="400" class="font-main">
+        Turn rough notes into polished, topic-aligned slide decks in seconds.
+      </text>
+      <text x="0" y="156" fill="#94a3b8" font-size="14" font-weight="400" class="font-main">
+        Split-canvas editor · Topic-matched photography · Integrated AI Chat · PPTX &amp; PDF
+      </text>
+
+      <!-- Feature Pills Row -->
+      <g transform="translate(0, 186)">
+        <rect x="0" y="0" width="128" height="32" rx="10" fill="#181c28" stroke="#2a3042"/>
+        <text x="16" y="20.5" fill="#e2e8f0" font-size="12" font-weight="600" class="font-main">9 Pro Templates</text>
+
+        <rect x="140" y="0" width="136" height="32" rx="10" fill="#181c28" stroke="#2a3042"/>
+        <text x="156" y="20.5" fill="#e2e8f0" font-size="12" font-weight="600" class="font-main">AI Slide Copilot</text>
+
+        <rect x="288" y="0" width="136" height="32" rx="10" fill="#181c28" stroke="#2a3042"/>
+        <text x="304" y="20.5" fill="#e2e8f0" font-size="12" font-weight="600" class="font-main">1-by-1 Slideshow</text>
+
+        <rect x="436" y="0" width="118" height="32" rx="10" fill="#e8a06e" fill-opacity="0.16" stroke="#e8a06e" stroke-opacity="0.4"/>
+        <text x="453" y="20.5" fill="#f6be8e" font-size="12" font-weight="700" class="font-main">PPTX / PDF</text>
+      </g>
+    </g>
+
+    <!-- Right Animated Slide Deck Preview -->
+    <g transform="translate(680, 42)">
+      <!-- Back Tilted Preview Card -->
+      <g class="float-alt">
+        <rect x="28" y="12" width="420" height="236" rx="16" fill="#121520" stroke="#252b3b" stroke-width="1.2" opacity="0.72"/>
+      </g>
+
+      <!-- Primary Slide Canvas Card -->
+      <g class="float-slow">
+        <rect x="0" y="28" width="430" height="240" rx="16" fill="#141824" stroke="#e8a06e" stroke-opacity="0.4" stroke-width="1.4"/>
+
+        <!-- Slide Top Mini Header -->
+        <rect x="18" y="44" width="48" height="18" rx="9" fill="#e8a06e" fill-opacity="0.15" stroke="#e8a06e" stroke-opacity="0.35"/>
+        <text x="27" y="56.5" fill="#f3b688" font-size="9.5" font-weight="600" class="font-mono">02 / 08</text>
+        <text x="320" y="56" fill="#64748b" font-size="9.5" class="font-main">DeckGen Studio</text>
+
+        <!-- Left Text Column -->
+        <rect x="18" y="84" width="38" height="4" rx="2" fill="#e8a06e"/>
+        <text x="18" y="112" fill="#f8fafc" font-size="17" font-weight="700" class="font-main">Aligned Narrative &amp;</text>
+        <text x="18" y="133" fill="#f8fafc" font-size="17" font-weight="700" class="font-main">Visual Clarity</text>
+
+        <circle cx="22" cy="158" r="3" fill="#e8a06e"/>
+        <rect x="32" y="154" width="166" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.55"/>
+
+        <circle cx="22" cy="178" r="3" fill="#e8a06e"/>
+        <rect x="32" y="174" width="142" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.45"/>
+
+        <circle cx="22" cy="198" r="3" fill="#e8a06e"/>
+        <rect x="32" y="194" width="154" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.38"/>
+
+        <!-- Right Framed Photo Tile -->
+        <rect x="224" y="82" width="186" height="140" rx="12" fill="url(#photoGrad)" stroke="#ffffff" stroke-opacity="0.16"/>
+        <!-- Stylized geometric sunrise/energy graphic inside photo tile -->
+        <circle cx="348" cy="122" r="24" fill="#f59e0b" fill-opacity="0.35"/>
+        <circle cx="348" cy="122" r="14" fill="#f6be8e" fill-opacity="0.7"/>
+        <path d="M224 196 L278 148 L322 182 L364 152 L410 192 L410 222 L224 222 Z" fill="#0f172a" fill-opacity="0.65"/>
+        <path d="M224 206 L286 168 L340 202 L410 174 L410 222 L224 222 Z" fill="#e8a06e" fill-opacity="0.22"/>
+
+        <!-- Slide Footer -->
+        <line x1="18" y1="242" x2="412" y2="242" stroke="#ffffff" stroke-opacity="0.08"/>
+        <circle cx="24" cy="255" r="3" fill="#34d399"/>
+        <text x="34" y="258.5" fill="#94a3b8" font-size="9.5" class="font-main">Speaker notes ready · Topic visual synced</text>
+      </g>
+
+      <!-- Floating AI Chat Pill -->
+      <g transform="translate(214, 240)" class="chat-pop">
+        <rect x="0" y="0" width="234" height="36" rx="18" fill="#181d2b" stroke="#e8a06e" stroke-opacity="0.55"/>
+        <circle cx="18" cy="18" r="5" fill="#34d399" class="pulse-dot"/>
+        <text x="32" y="22" fill="#f8fafc" font-size="11.5" font-weight="600" class="font-main">AI Copilot: Slide updated live</text>
+      </g>
+    </g>
+
+    <!-- Outer Border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="21.25" stroke="#ffffff" stroke-opacity="0.08" stroke-width="1.5"/>
+  </g>
+</svg>

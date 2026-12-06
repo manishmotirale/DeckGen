@@ -1,5 +1,6 @@
 import {
   HeadContent,
+  Link,
   Outlet,
   Scripts,
   createRootRouteWithContext,
@@ -39,8 +40,29 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
     ],
   }),
   component: RootLayout,
+  notFoundComponent: NotFoundPage,
   shellComponent: RootDocument,
 })
+
+function NotFoundPage() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+        404
+      </p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight">Page not found</h1>
+      <p className="mt-2 max-w-md text-sm text-muted-foreground">
+        The page you’re looking for doesn’t exist or may have been moved.
+      </p>
+      <Link
+        to="/"
+        className="mt-6 inline-flex items-center rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-sm transition hover:opacity-90"
+      >
+        Back to Studio
+      </Link>
+    </main>
+  )
+}
 
 function RootLayout() {
   return (

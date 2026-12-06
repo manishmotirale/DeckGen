@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" fill="none">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1200" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0d13"/>
+      <stop offset="100%" stop-color="#131722"/>
+    </linearGradient>
+
+    <style>
+      .font-main { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .wire {
+        stroke-dasharray: 6 6;
+        animation: wireMove 2s linear infinite;
+      }
+      .wire-rev {
+        stroke-dasharray: 5 5;
+        animation: wireMoveRev 2.4s linear infinite;
+      }
+      .node-pulse { animation: nodePulse 3.6s ease-in-out infinite; }
+      @keyframes wireMove { to { stroke-dashoffset: -24; } }
+      @keyframes wireMoveRev { to { stroke-dashoffset: 20; } }
+      @keyframes nodePulse {
+        0%, 100% { stroke-opacity: 0.32; }
+        50% { stroke-opacity: 0.85; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="310" rx="18" fill="url(#archBg)" stroke="#ffffff" stroke-opacity="0.08"/>
+
+  <!-- Section Title -->
+  <text x="32" y="34" fill="#f3b688" font-size="11" font-weight="700" letter-spacing="1.6" class="font-mono">SYSTEM ARCHITECTURE</text>
+  <text x="1030" y="34" fill="#64748b" font-size="11" class="font-mono">Vercel Fluid Compute</text>
+
+  <!-- Client Box -->
+  <g transform="translate(32, 54)">
+    <rect width="300" height="222" rx="14" fill="#151925" stroke="#e8a06e" stroke-width="1.3" class="node-pulse"/>
+    <text x="18" y="28" fill="#f6be8e" font-size="12" font-weight="700" class="font-mono">CLIENT LAYER</text>
+    <text x="18" y="50" fill="#f8fafc" font-size="15" font-weight="700" class="font-main">React 19 + TanStack Router</text>
+    <rect x="18" y="66" width="264" height="34" rx="8" fill="#1c2233" stroke="#2c354c"/>
+    <text x="30" y="87" fill="#cbd5e1" font-size="11.5" class="font-main">Home Composer &amp; 9 Templates</text>
+    <rect x="18" y="108" width="264" height="34" rx="8" fill="#1c2233" stroke="#2c354c"/>
+    <text x="30" y="129" fill="#cbd5e1" font-size="11.5" class="font-main">2-Col Split Studio + AI Chat</text>
+    <rect x="18" y="150" width="264" height="34" rx="8" fill="#1c2233" stroke="#2c354c"/>
+    <text x="30" y="171" fill="#cbd5e1" font-size="11.5" class="font-main">1-by-1 Slideshow + PPTX / PDF</text>
+    <text x="18" y="207" fill="#64748b" font-size="10.5" class="font-mono">TanStack Query · Tailwind v4 · Base UI</text>
+  </g>
+
+  <!-- Client -> Server Arrow -->
+  <line x1="336" y1="165" x2="412" y2="165" stroke="#e8a06e" stroke-width="2" class="wire"/>
+  <polygon points="412,160 420,165 412,170" fill="#e8a06e"/>
+  <text x="348" y="153" fill="#94a3b8" font-size="10" class="font-mono">Typed RPC</text>
+
+  <!-- Server Box -->
+  <g transform="translate(424, 54)">
+    <rect width="330" height="222" rx="14" fill="#151925" stroke="#38bdf8" stroke-width="1.3" class="node-pulse"/>
+    <text x="18" y="28" fill="#7dd3fc" font-size="12" font-weight="700" class="font-mono">FULL-STACK SERVER (NITRO)</text>
+    <text x="18" y="50" fill="#f8fafc" font-size="15" font-weight="700" class="font-main">TanStack Start Server Fns</text>
+    <rect x="18" y="66" width="294" height="34" rx="8" fill="#1c2233" stroke="#2c354c"/>
+    <text x="30" y="87" fill="#cbd5e1" font-size="11.5" class="font-main">Better Auth Middleware + Zod Validation</text>
+    <rect x="18" y="108" width="294" height="34" rx="8" fill="#1c2233" stroke="#2c354c"/>
+    <text x="30" y="129" fill="#cbd5e1" font-size="11.5" class="font-main">Deck &amp; Slide CRUD + Chat Copilot API</text>
+    <rect x="18" y="150" width="294" height="34" rx="8" fill="#1c2233" stroke="#2c354c"/>
+    <text x="30" y="171" fill="#cbd5e1" font-size="11.5" class="font-main">Inngest Queue / Direct Fluid Fallback</text>
+    <text x="18" y="207" fill="#64748b" font-size="10.5" class="font-mono">/api/auth/$ · /api/inngest · SSR</text>
+  </g>
+
+  <!-- Server -> External Services Arrows -->
+  <line x1="758" y1="108" x2="836" y2="108" stroke="#34d399" stroke-width="2" class="wire"/>
+  <polygon points="836,103 844,108 836,113" fill="#34d399"/>
+
+  <line x1="758" y1="220" x2="836" y2="220" stroke="#f59e0b" stroke-width="2" class="wire-rev"/>
+  <polygon points="836,215 844,220 836,225" fill="#f59e0b"/>
+
+  <!-- Data Layer Box -->
+  <g transform="translate(848, 54)">
+    <rect width="320" height="102" rx="14" fill="#151925" stroke="#34d399" stroke-width="1.2"/>
+    <text x="18" y="26" fill="#6ee7b7" font-size="11" font-weight="700" class="font-mono">DATA &amp; AUTH</text>
+    <text x="18" y="48" fill="#f8fafc" font-size="14" font-weight="700" class="font-main">Prisma 7 + Neon PostgreSQL</text>
+    <text x="18" y="70" fill="#94a3b8" font-size="11.5" class="font-main">Users · Sessions · Presentations · Slides</text>
+    <text x="18" y="88" fill="#64748b" font-size="10" class="font-mono">@prisma/adapter-pg · Better Auth</text>
+  </g>
+
+  <!-- AI & Media Box -->
+  <g transform="translate(848, 174)">
+    <rect width="320" height="102" rx="14" fill="#151925" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="18" y="26" fill="#fcd34d" font-size="11" font-weight="700" class="font-mono">AI &amp; TOPIC MEDIA</text>
+    <text x="18" y="48" fill="#f8fafc" font-size="14" font-weight="700" class="font-main">OpenRouter + Google Gemini</text>
+    <text x="18" y="70" fill="#94a3b8" font-size="11.5" class="font-main">Wikimedia Commons &amp; Wikipedia Photos</text>
+    <text x="18" y="88" fill="#64748b" font-size="10" class="font-mono">Vercel AI SDK · Topic Deduplication</text>
+  </g>
+</svg>

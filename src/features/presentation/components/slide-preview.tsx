@@ -110,46 +110,36 @@ export function SlidePreview({
         />
         <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/10 blur-3xl" />
 
-        {/* Top bar inside slide */}
-        <div
-          className={`relative z-20 flex items-center justify-between ${
-            isFullscreen
-              ? 'px-10 pt-8 md:px-14 md:pt-10'
-              : 'px-6 pt-4 md:px-8 md:pt-5'
-          }`}
-        >
-          <span
-            className={`inline-flex items-center rounded-full border font-mono font-medium backdrop-blur-md ${theme.pill} ${
-              isFullscreen ? 'px-3.5 py-1 text-xs' : 'px-2.5 py-0.5 text-[10px]'
-            }`}
-          >
-            {String(slide.order + 1).padStart(2, '0')}
-            {totalSlides ? ` / ${String(totalSlides).padStart(2, '0')}` : ''}
-          </span>
-
-          {deckTitle && !isHero && (
+        {/* Top bar inside slide (editor canvas only — fullscreen modal renders its own header) */}
+        {!isFullscreen && (
+          <div className="relative z-20 flex items-center justify-between px-6 pt-4 md:px-8 md:pt-5">
             <span
-              className={`max-w-[50%] truncate font-medium text-white/40 ${
-                isFullscreen ? 'text-xs' : 'pr-20 text-[10px]'
-              }`}
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium backdrop-blur-md ${theme.pill}`}
             >
-              {deckTitle}
+              {String(slide.order + 1).padStart(2, '0')}
+              {totalSlides ? ` / ${String(totalSlides).padStart(2, '0')}` : ''}
             </span>
-          )}
-        </div>
+
+            {deckTitle && !isHero && (
+              <span className="max-w-[50%] truncate pr-20 text-[10px] font-medium text-white/40">
+                {deckTitle}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Main Aligned Content Area (Split Text + Framed Topic Image) */}
         <div
           className={`relative z-10 flex flex-1 items-center ${
             isFullscreen
-              ? 'px-10 py-6 md:px-14 md:py-10'
+              ? 'px-8 pb-6 pt-16 sm:px-12 md:px-16'
               : 'px-6 py-4 md:px-8 md:py-5'
           }`}
         >
           {hasImage ? (
             <div
               className={`grid h-full w-full items-center ${
-                isFullscreen ? 'gap-10 md:grid-cols-12' : 'gap-5 sm:grid-cols-12'
+                isFullscreen ? 'gap-8 md:grid-cols-12' : 'gap-5 sm:grid-cols-12'
               }`}
             >
               {/* Text Column */}
@@ -160,7 +150,7 @@ export function SlidePreview({
               >
                 <div
                   className={`mb-3 h-1 w-10 rounded-full ${theme.bar} ${
-                    isFullscreen ? 'mb-5 h-1.5 w-14' : ''
+                    isFullscreen ? 'mb-4 h-1 w-12' : ''
                   }`}
                 />
 
@@ -168,10 +158,10 @@ export function SlidePreview({
                   className={`font-bold tracking-tight text-white ${
                     isHero
                       ? isFullscreen
-                        ? 'text-4xl leading-[1.08] sm:text-5xl md:text-6xl'
+                        ? 'text-3xl leading-[1.1] sm:text-4xl md:text-5xl'
                         : 'text-xl leading-[1.14] sm:text-2xl md:text-3xl'
                       : isFullscreen
-                        ? 'text-3xl leading-[1.15] sm:text-4xl md:text-5xl'
+                        ? 'text-2xl leading-[1.15] sm:text-3xl md:text-4xl'
                         : 'text-lg leading-snug sm:text-xl md:text-2xl'
                   }`}
                 >
@@ -183,7 +173,7 @@ export function SlidePreview({
                     <p
                       className={`leading-relaxed text-zinc-300 ${
                         isFullscreen
-                          ? 'mt-5 text-lg sm:text-xl md:text-2xl'
+                          ? 'mt-4 text-base sm:text-lg md:text-xl'
                           : 'mt-3 text-xs sm:text-sm md:text-[15px]'
                       }`}
                     >
@@ -193,7 +183,7 @@ export function SlidePreview({
                     <ul
                       className={`${
                         isFullscreen
-                          ? 'mt-7 space-y-4 text-base sm:text-lg md:text-xl'
+                          ? 'mt-5 space-y-3 text-sm sm:text-base md:text-lg'
                           : 'mt-3.5 space-y-2 text-[11px] sm:text-xs md:text-[13.5px]'
                       }`}
                     >

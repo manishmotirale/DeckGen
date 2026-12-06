@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="20" viewBox="0 0 1200 20" fill="none">
+  <defs>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e8a06e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#e8a06e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#e8a06e" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .sweep { animation: sweepX 4.5s ease-in-out infinite; }
+      @keyframes sweepX {
+        0% { transform: translateX(-260px); }
+        100% { transform: translateX(1200px); }
+      }
+    </style>
+  </defs>
+  <rect x="0" y="9.5" width="1200" height="1" fill="#ffffff" fill-opacity="0.09"/>
+  <rect x="0" y="8.5" width="260" height="3" rx="1.5" fill="url(#beam)" class="sweep"/>
+</svg>

@@ -172,22 +172,3 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
-
-/* Swiper slideshow customizations */
-.swiper-pagination {
-  bottom: 108px !important;
-}
-
-.swiper-pagination-bullet {
-  width: 8px;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.35);
-  opacity: 1;
-  transition: all 0.25s ease;
-}
-
-.swiper-pagination-bullet-active {
-  width: 24px;
-  border-radius: 4px;
-  background: white;
-}
