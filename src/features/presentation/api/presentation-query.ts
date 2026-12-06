@@ -4,7 +4,7 @@ import { authFnMiddleware } from '#/middleware/auth'
 import { prisma } from '#/db'
 
 export const getPresentationWithSlides = createServerFn({ method: 'GET' })
-  .inputValidator((data: unknown) => presentationIdInputSchema.parse(data))
+  .validator((data: unknown) => presentationIdInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id

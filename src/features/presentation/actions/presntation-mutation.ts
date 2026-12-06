@@ -24,26 +24,41 @@ import {
 } from '../types/schema'
 
 async function triggerPresentationGeneration(presentationId: string) {
-  try {
-    await inngest.send({
-      name: 'presentation/generate',
-      data: { presentationId },
-    })
-  } catch (error) {
-    console.warn(
-      'Inngest unavailable, falling back to direct background generation:',
-      error instanceof Error ? error.message : String(error),
-    )
-    void runPresentationGenerationDirect(presentationId).catch((err) => {
-      console.error('Direct presentation generation failed:', err)
-    })
+  const hasInngest =
+    Boolean(process.env.INNGEST_EVENT_KEY) ||
+    (process.env.INNGEST_DEV === '1' && !process.env.VERCEL)
+
+  if (hasInngest) {
+    try {
+      await inngest.send({
+        name: 'presentation/generate',
+        data: { presentationId },
+      })
+      return
+    } catch (error) {
+      console.warn(
+        'Inngest unavailable, falling back to direct generation:',
+        error instanceof Error ? error.message : String(error),
+      )
+    }
   }
+
+  // On Vercel serverless without Inngest Cloud, await generation before response closes
+  if (process.env.VERCEL) {
+    await runPresentationGenerationDirect(presentationId)
+    return
+  }
+
+  // Local dev: run directly in the background while the Studio shows live Generating progress
+  void runPresentationGenerationDirect(presentationId).catch((err) => {
+    console.error('Direct presentation generation failed:', err)
+  })
 }
 
 export const createPresentation = createServerFn({
   method: 'POST',
 })
-  .inputValidator((data: unknown) => createPresentationInputSchema.parse(data))
+  .validator((data: unknown) => createPresentationInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id
@@ -78,7 +93,7 @@ export const createPresentation = createServerFn({
 export const updatePresentation = createServerFn({
   method: 'POST',
 })
-  .inputValidator((data: unknown) => updatePresentationInputSchema.parse(data))
+  .validator((data: unknown) => updatePresentationInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id
@@ -97,7 +112,7 @@ export const updatePresentation = createServerFn({
   })
 
 export const deletePresentation = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) => presentationIdInputSchema.parse(data))
+  .validator((data: unknown) => presentationIdInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id
@@ -113,7 +128,7 @@ export const deletePresentation = createServerFn({ method: 'POST' })
   })
 
 export const regeneratePresentation = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) => presentationIdInputSchema.parse(data))
+  .validator((data: unknown) => presentationIdInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id
@@ -135,7 +150,7 @@ export const regeneratePresentation = createServerFn({ method: 'POST' })
   })
 
 export const updateSlide = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) => updateSlideInputSchema.parse(data))
+  .validator((data: unknown) => updateSlideInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id
@@ -171,7 +186,7 @@ export const updateSlide = createServerFn({ method: 'POST' })
   })
 
 export const addSlide = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) => addSlideInputSchema.parse(data))
+  .validator((data: unknown) => addSlideInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id
@@ -225,7 +240,7 @@ export const addSlide = createServerFn({ method: 'POST' })
   })
 
 export const deleteSlide = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) => deleteSlideInputSchema.parse(data))
+  .validator((data: unknown) => deleteSlideInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id
@@ -262,7 +277,7 @@ export const deleteSlide = createServerFn({ method: 'POST' })
   })
 
 export const moveSlide = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) => moveSlideInputSchema.parse(data))
+  .validator((data: unknown) => moveSlideInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data, context }) => {
     const userId = context.session.user.id
@@ -304,7 +319,7 @@ export const moveSlide = createServerFn({ method: 'POST' })
   })
 
 export const searchSlideImages = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) => searchSlideImagesInputSchema.parse(data))
+  .validator((data: unknown) => searchSlideImagesInputSchema.parse(data))
   .middleware([authFnMiddleware])
   .handler(async ({ data }) => {
     const images = await searchTopicImages(data.query, 6)
@@ -335,7 +350,7 @@ const chatActionSchema = z.object({
 })
 
 export const chatRefinePresentation = createServerFn({ method: 'POST' })
-  .inputValidator((data: unknown) =>
+  .validator((data: unknown) =>
     chatRefinePresentationInputSchema.parse(data),
   )
   .middleware([authFnMiddleware])
